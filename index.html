@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sudarno Lamhot — IT Infrastructure & Data Center Engineer</title>
-<meta name="description" content="Portfolio of Sudarno Lamhot: IT infrastructure, data center and ICT operations engineer for 24/7 critical environments, available for Oil & Gas roles in the UAE and GCC.">
+<meta name="description" content="Portfolio of Sudarno Lamhot: IT infrastructure, data center and cloud security engineer for 24/7 critical environments, AWS-certified in DevOps, databases and security.">
 <meta property="og:title" content="Sudarno Lamhot — IT Infrastructure & Data Center Engineer">
-<meta property="og:description" content="Tier III/IV data center build and operations, 24/7 critical infrastructure. Available for Oil & Gas ICT roles in the UAE and GCC.">
+<meta property="og:description" content="Tier III/IV data center build and operations, cloud security and DevOps on AWS.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://diego-cortez89.github.io/portofolio/assets/foto.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#14303D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2314303D%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27700%27 fill=%27%23F2A900%27 text-anchor=%27middle%27%3ESL%3C/text%3E%3C/svg%3E">
@@ -62,7 +63,7 @@ nav.links a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--flow)}
 
 /* hero */
 .hero{padding:72px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--steel);margin-bottom:22px}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:ping 2.4s infinite}
 .status.hold i{background:var(--hold);animation:none}
@@ -231,6 +232,64 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:8px;font-weight:500;opacity:0;transition:.25s;pointer-events:none;z-index:50}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* scroll progress */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--flow);transform:scaleX(var(--p,0));transform-origin:0 50%;pointer-events:none}
+
+/* portrait inside the datasheet card */
+.portrait{margin:0;background:#fff;border-bottom:1.5px solid var(--ink);position:relative;overflow:hidden}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:50% 0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.datasheet:hover .portrait img{transform:scale(1.035)}
+.portrait figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:600;font-size:16px;padding:5px 14px 5px 12px;border-left:4px solid var(--flow)}
+
+/* rotating focus line */
+.focus{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 18px;font-size:18px}
+.focus .lbl{font-weight:600;padding-left:10px;border-left:4px solid var(--flow)}
+.focus .words{color:var(--steel);display:inline-block;transition:opacity .26s,transform .26s}
+.focus .words.out{opacity:0;transform:translateY(-6px)}
+
+/* numbers band */
+.stats-band{border-top:1px solid var(--rule);background:var(--surface)}
+.stats{display:grid;grid-template-columns:repeat(var(--n,4),1fr)}
+.stat{padding:26px 24px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0}
+.stat .num{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.stat .lbl{color:var(--steel);font-size:15px;line-height:1.35}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat,.stat:first-child{padding:20px 16px;border-bottom:1px solid var(--rule)}.stat:nth-child(odd){padding-left:0}.stat:nth-child(2n){border-right:0}}
+
+/* certificates */
+.certgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cert-card{appearance:none;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--ink);padding:0;cursor:zoom-in;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.cert-card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--flow)}
+.cert-card .thumb{display:block;aspect-ratio:1.44;overflow:hidden;border-bottom:1.5px solid var(--ink);background:#f5f5f5}
+.cert-card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.cert-card:hover .thumb img{transform:scale(1.04)}
+.cert-card .cc{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cert-card .tg{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;background:color-mix(in srgb,var(--flow) 22%,transparent);color:var(--flow-ink)}
+.cert-card .ct{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.1}
+.cert-card .cm{font-size:14px;color:var(--steel);line-height:1.35}.cert-card .cm + .cm{margin-top:-4px}
+.cert-card .cn{font-size:15px;margin-top:4px}
+@media (max-width:900px){.certgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.certgrid{grid-template-columns:1fr}}
+dialog.lb{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);padding:0;width:min(94vw,1040px);max-width:none;max-height:92vh;overflow:auto}
+dialog.lb::backdrop{background:rgba(8,20,26,.84);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog.lb[open]{animation:pop .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.lb img{display:block;width:100%;height:auto;background:#f5f5f5}
+.lbbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;padding:12px 16px;border-top:1.5px solid var(--ink)}
+.lbbar .t{flex:1 1 220px}
+.lbbar b{display:block;font-family:var(--display);font-size:21px;font-weight:600;line-height:1.15}
+.lbbar small{color:var(--steel);font-size:14px}
+.lbbar .btn{padding:8px 14px;font-size:15px}
+.lbbar .btn:disabled{opacity:.35;cursor:default}
+
+/* career panel swap + scroll reveal */
+.panel.swap{animation:swap .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.proj .body p{white-space:pre-line}
+
 /* load / error states */
 .loading .needs-data{visibility:hidden}
 .fail{margin:40px auto;max-width:640px;padding:24px;border:1.5px solid var(--hold);background:var(--surface)}
@@ -243,7 +302,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @keyframes rise{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .load{opacity:1;transform:none}
+  .load,.rv{opacity:1;transform:none}
+  .cert-card:hover{transform:none}
   html{scroll-behavior:auto}
 }
 
@@ -255,6 +315,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   body{font-size:11pt;line-height:1.45}
   body::before,header.bar,.ctas,.skill-tools,.iconbtn,.contact .acts,.toast,#career .pipe,#career .panel,.linkbtn,.plus,footer .upd{display:none!important}
   .print-only{display:block}
+  .focus,.progress,dialog.lb{display:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .portrait img{aspect-ratio:1;max-height:55mm}
+  .stats-band{background:none}.stat{padding:8px 12px}.stat .num{font-size:22pt}
+  .certgrid{grid-template-columns:repeat(3,1fr);gap:10px}.cert-card{border:1px solid var(--rule);break-inside:avoid}.cert-card .thumb{display:none}.cert-card .ct{font-size:12pt}
   .hero{padding:0 0 12px}.hero h1{font-size:40pt}.hero-grid{grid-template-columns:1.3fr 1fr;gap:24px}
   .load{opacity:1!important;transform:none!important;animation:none!important}
   section.block{padding:18px 0;break-inside:auto}
@@ -285,6 +350,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
     </button>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="top">
@@ -294,15 +360,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="status load needs-data" id="status"><i></i><span></span></div>
         <h1 class="load d1" id="heroName">Sudarno<br>Lamhot</h1>
         <div class="role load d2" data-bind="site.role">IT infrastructure, data center &amp; ICT operations engineer</div>
+        <div class="focus load d2 needs-data" id="focus" hidden><span class="lbl">Focus</span><span class="words" id="focusWords"></span></div>
         <p class="pitch load d2 needs-data" id="pitch"></p>
         <div class="ctas load d3 needs-data" id="ctas"></div>
       </div>
       <aside class="datasheet load d4 needs-data" aria-label="Profile summary">
+        <figure class="portrait" id="portrait" hidden><img id="portraitImg" alt="" width="720" height="823" decoding="async" fetchpriority="high"><figcaption id="portraitCap"></figcaption></figure>
         <div class="ds-head"><span>Engineer datasheet</span><span id="rev"></span></div>
         <dl id="datasheet"></dl>
       </aside>
     </div>
   </section>
+
+  <div class="stats-band needs-data" id="statsBand" hidden><div class="wrap"><div class="stats" id="stats"></div></div></div>
 
   <div id="failBox" hidden></div>
 
@@ -341,6 +411,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </section>
 
+  <section class="block" id="certificates" data-sec="certificates">
+    <div class="wrap">
+      <div class="sec-head"><h2></h2><p class="muted"></p></div>
+      <div class="certgrid" id="certgrid"></div>
+    </div>
+  </section>
+
   <section class="block" id="education" data-sec="education">
     <div class="wrap">
       <div class="sec-head"><h2></h2><p class="muted"></p></div>
@@ -359,6 +436,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </section>
 
 <footer><div class="wrap"><span id="foot1"></span><span><span id="foot2"></span><span class="upd" id="updated"></span></span></div></footer>
+<dialog class="lb" id="lb" aria-labelledby="lbTitle">
+  <img id="lbImg" alt="">
+  <div class="lbbar">
+    <div class="t"><b id="lbTitle"></b><small id="lbMeta"></small></div>
+    <button class="btn" id="lbPrev" type="button">‹ Previous</button>
+    <button class="btn" id="lbNext" type="button">Next ›</button>
+    <button class="btn" id="lbClose" type="button">Close</button>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -377,7 +463,6 @@ const ICON = {
   factory:'<path d="M3 21V10l5 3V10l5 3V7l5 3V4h3v17zM7 17h2M12 17h2M17 17h2"/>',
   server:'<rect x="4" y="3" width="16" height="7" rx="1"/><rect x="4" y="14" width="16" height="7" rx="1"/><path d="M8 6.5h.01M8 17.5h.01M12 10v4"/>',
   shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
-  rig:'<path d="M12 2v4M8 22l4-16 4 16M9.5 14h5M8.7 18h6.6M3 22h18M6 10h12"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
   hard:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3"/>',
@@ -420,7 +505,8 @@ function derive(d){
   const n = d.projects.length;
   const t = {
     years, yearsWord: (WORDS[years]||String(years)).toLowerCase(), YearsWord: WORDS[years]||String(years),
-    projectCount: n, ProjectCount: WORDS[n]||String(n),
+    projectCount: n, ProjectCount: WORDS[n]||String(n), projectCountNum: n,
+    certCount: (d.certifications||[]).filter(c=>c.status==="done").length,
     current: current ? `${current.company.replace(/\s*\(.*\)\s*/,"")}, ${current.place}` : "Open to new role",
     rev: d.updated ? new Date(d.updated).getFullYear() : now.getFullYear()
   };
@@ -431,6 +517,7 @@ const fill = s => String(s ?? "").replace(/\{(\w+)\}/g, (m,k) => k in T ? T[k] :
 
 /* ---------- render ---------- */
 let D = null, careerIdx = 0;
+const FALLBACK = { certificates:{ title:"Certificates", intro:"" } };
 
 function render(d){
   D = d;
@@ -447,14 +534,15 @@ function render(d){
   $("heroName").innerHTML = parts.length > 1 ? `${esc(parts.slice(0,-1).join(" "))}<br>${esc(parts.at(-1))}` : esc(d.site.name);
 
   // sections: title + intro, hide empty ones, build nav
-  const has = {career:d.career.length, capabilities:d.capabilities.length, projects:d.projects.length, skills:d.skills.length, education:d.education.length+(d.certifications||[]).length, contact:(d.contact?.lines||[]).length};
+  const certs = d.certifications||[];
+  const has = {career:d.career.length, capabilities:d.capabilities.length, projects:d.projects.length, skills:d.skills.length, certificates:certs.filter(c=>c.image).length, education:d.education.length+certs.filter(c=>!c.image).length, contact:(d.contact?.lines||[]).length};
   document.querySelectorAll("[data-sec]").forEach(sec=>{
-    const k = sec.dataset.sec, s = d.sections?.[k] || {};
+    const k = sec.dataset.sec, s = d.sections?.[k] || FALLBACK[k] || {};
     sec.hidden = !has[k];
     sec.querySelector("h2").textContent = fill(s.title);
     sec.querySelector("p.muted").textContent = fill(s.intro);
   });
-  const navKeys = ["career","capabilities","projects","skills","contact"].filter(k=>has[k]);
+  const navKeys = ["career","capabilities","projects","skills","certificates","contact"].filter(k=>has[k]);
   $("nav").innerHTML = navKeys.map(k=>`<a href="#${k}">${esc(k[0].toUpperCase()+k.slice(1))}</a>`).join("");
   watchNav(navKeys);
 
@@ -471,12 +559,17 @@ function render(d){
   $("rev").textContent = `Rev. ${T.rev}`;
   $("datasheet").innerHTML = (d.datasheet||[]).map(r=>`<dt>${esc(fill(r.label))}</dt><dd>${esc(fill(r.value))}</dd>`).join("");
 
+  renderPortrait(d);
+  renderFocus(h);
+  renderStats(d);
   renderCareer(d);
   $("caps").innerHTML = d.capabilities.map(c=>`<div class="cap"><h3>${svg(c.icon,26)}${esc(c.title)}</h3><p>${esc(fill(c.text))}</p>${c.site?`<div class="site">${esc(c.site)}</div>`:""}</div>`).join("");
   renderProjects(d);
   renderSkills(d);
+  renderCerts(d);
   renderEdu(d);
   renderContact(d);
+  reveal();
 
   $("foot1").textContent = `© ${now.getFullYear()} ${d.site.name} · ${d.site.location}`;
   $("foot2").textContent = d.site.footerNote || "";
@@ -486,6 +579,90 @@ function render(d){
 
 function setMeta(name, content){ if(!content) return; let m=document.querySelector(`meta[name="${name}"]`); if(!m){m=document.createElement("meta");m.name=name;document.head.appendChild(m)} m.content=content; }
 const digits = s => String(s).replace(/\D/g,"");
+
+/* hero: portrait, rotating focus line, animated numbers */
+function renderPortrait(d){
+  const f = $("portrait"), src = d.site.photo;
+  f.hidden = !src; if (!src) return;
+  $("portraitImg").src = src; $("portraitImg").alt = d.site.photoAlt || `Portrait of ${d.site.name}`;
+  $("portraitCap").textContent = d.site.location || "";
+  $("portraitCap").hidden = !d.site.location;
+}
+let focusTimer;
+function renderFocus(h){
+  const el = $("focus"), words = (h.focus||[]).filter(Boolean);
+  clearInterval(focusTimer);
+  el.hidden = !words.length; if (!words.length) return;
+  const w = $("focusWords"); w.classList.remove("out"); w.textContent = words[0];
+  if (words.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  focusTimer = setInterval(()=>{
+    if (document.hidden) return;
+    w.classList.add("out");
+    setTimeout(()=>{ i = (i+1)%words.length; w.textContent = words[i]; w.classList.remove("out"); }, 260);
+  }, 2800);
+}
+function renderStats(d){
+  const list = (d.stats||[]).filter(s=>s && s.label);
+  $("statsBand").hidden = !list.length;
+  const box = $("stats"); box.style.setProperty("--n", Math.min(list.length,4)||1);
+  box.innerHTML = list.map(s=>{
+    const v = fill(s.value), n = Number(v), isNum = v !== "" && Number.isFinite(n), suf = s.suffix||"";
+    return `<div class="stat"><span class="num"${isNum?` data-to="${n}"`:""} data-suffix="${esc(suf)}">${esc(v)}${esc(suf)}</span><span class="lbl">${esc(fill(s.label))}</span></div>`;
+  }).join("");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const els = [...box.querySelectorAll(".num[data-to]")];
+  els.forEach(e=>{ e.textContent = "0"+e.dataset.suffix; });
+  const io = new IntersectionObserver(es=>es.forEach(en=>{
+    if (!en.isIntersecting) return; io.unobserve(en.target);
+    const e = en.target, to = +e.dataset.to, t0 = performance.now(), dur = 1100;
+    const step = t=>{ const p = Math.min(1,(t-t0)/dur), k = 1-Math.pow(1-p,3); e.textContent = Math.round(to*k)+e.dataset.suffix; if (p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), {threshold:.6});
+  els.forEach(e=>io.observe(e));
+}
+
+/* certificates: gallery + lightbox */
+let CERTS = [], lbIdx = 0;
+const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? `${+m[3]} ${MON[+m[2]-1]} ${m[1]}` : (s||""); };
+const certMeta = c => [fmtDate(c.date)||c.year, c.duration].filter(Boolean).join(" · ");
+function renderCerts(d){
+  CERTS = (d.certifications||[]).filter(c=>c.image);
+  $("certgrid").innerHTML = CERTS.map((c,i)=>`<button type="button" class="cert-card" data-cert="${i}" aria-label="View certificate: ${esc(c.name)}">
+    <span class="thumb"><img src="${esc(c.image)}" alt="Certificate of completion: ${esc(c.name)}" loading="lazy" width="1040" height="720"></span>
+    <span class="cc">${c.tag?`<span class="tg">${esc(c.tag)}</span>`:""}<span class="ct">${esc(c.name)}</span>
+      <span class="cm">${esc(c.issuer||"")}</span><span class="cm">${esc(certMeta(c))}</span>${c.note?`<span class="cn">${esc(c.note)}</span>`:""}</span></button>`).join("");
+}
+function openCert(i){
+  const n = CERTS.length; if (!n) return;
+  lbIdx = (i+n)%n; const c = CERTS[lbIdx], lb = $("lb");
+  $("lbImg").src = c.image; $("lbImg").alt = `Certificate of completion: ${c.name}`;
+  $("lbTitle").textContent = c.name; $("lbMeta").textContent = [c.issuer, certMeta(c)].filter(Boolean).join(" · ");
+  $("lbPrev").disabled = $("lbNext").disabled = n < 2;
+  if (!lb.open) lb.showModal();
+}
+$("certgrid").addEventListener("click", e=>{ const b = e.target.closest("[data-cert]"); if (b) openCert(+b.dataset.cert); });
+$("lbPrev").addEventListener("click", ()=>openCert(lbIdx-1));
+$("lbNext").addEventListener("click", ()=>openCert(lbIdx+1));
+$("lbClose").addEventListener("click", ()=>$("lb").close());
+$("lb").addEventListener("click", e=>{ if (e.target === $("lb")) $("lb").close(); });
+$("lb").addEventListener("keydown", e=>{ if (e.key==="ArrowLeft") openCert(lbIdx-1); if (e.key==="ArrowRight") openCert(lbIdx+1); });
+
+/* scroll reveal + progress bar */
+let rvIO;
+function reveal(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  rvIO ||= new IntersectionObserver(es=>es.forEach(en=>{ if (en.isIntersecting){ en.target.classList.add("in"); rvIO.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px", threshold:.08});
+  document.querySelectorAll(".sec-head,.cap,#proj details,#skillList,.certgrid,.edu > div,.stats,.line").forEach((el,i)=>{
+    if (el.classList.contains("rv")) return;
+    el.classList.add("rv"); el.style.transitionDelay = (i%3)*70+"ms"; rvIO.observe(el);
+  });
+}
+{
+  const prog = $("progress"); let busy = false;
+  const upd = ()=>{ if (busy) return; busy = true; requestAnimationFrame(()=>{ const h = document.documentElement, max = h.scrollHeight - innerHeight; prog.style.setProperty("--p", max>0 ? (scrollY/max).toFixed(4) : 0); busy = false; }); };
+  addEventListener("scroll", upd, {passive:true}); addEventListener("resize", upd); upd();
+}
 
 /* career line */
 function renderCareer(d){
@@ -509,9 +686,10 @@ function showCareer(i, focus){
   if (focus) nodes[i].focus();
   const panel = $("panel");
   panel.setAttribute("aria-labelledby","tab-"+r.id);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches){ panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); }
   panel.innerHTML = `<div class="meta"><h3>${esc(r.title)}</h3><div>${esc(r.company)}</div>
       <div class="when">${esc(period(r))}${r.next?"":`<span class="dur">· ${dur(months(r.start,r.end))}</span>`}</div><div class="muted">${esc(r.place)}</div>
-      ${r.relevance?`<div class="rel"><b>${r.next?"What I’m looking for":"Why it matters in Oil & Gas"}</b>${esc(fill(r.relevance))}</div>`:""}</div>
+      ${r.relevance?`<div class="rel"><b>${r.next?"What I’m looking for":"Why it matters"}</b>${esc(fill(r.relevance))}</div>`:""}</div>
     <ul>${(r.groups||[]).map(g=>(g.label?`<li class="group">${esc(g.label)}</li>`:"")+(g.items||[]).map(t=>`<li>${esc(fill(t))}</li>`).join("")).join("")}</ul>
     <div class="stepper"><button type="button" data-step="-1" ${i===0?"disabled":""}>‹ ${esc(list[i-1]?.short||"Earlier")}</button><button type="button" data-step="1" ${i===list.length-1?"disabled":""}>${esc(list[i+1]?.short||"Later")} ›</button></div>`;
 }
@@ -575,7 +753,9 @@ $("skillSearch").addEventListener("input", e=>{skillState.q=e.target.value; appl
 function renderEdu(d){
   $("edu").innerHTML = d.education.map(e=>`<div><div class="yr">${esc(e.yr)}</div><h3>${esc(e.title)}</h3><div class="muted">${esc(e.where)}</div></div>`).join("");
   const label = {done:"Certified", progress:"In progress", "on-request":"On request"};
-  $("certs").innerHTML = (d.certifications||[]).map(c=>`<div class="cert"><span class="st ${esc(c.status)}">${esc(label[c.status]||c.status)}${c.year?` ${esc(c.year)}`:""}</span><div><b>${esc(c.name)}</b>${c.note?`<small>${esc(c.note)}</small>`:""}</div></div>`).join("");
+  const plain = (d.certifications||[]).filter(c=>!c.image);
+  $("certs").hidden = !plain.length;
+  $("certs").innerHTML = plain.map(c=>`<div class="cert"><span class="st ${esc(c.status)}">${esc(label[c.status]||c.status)}${c.year?` ${esc(c.year)}`:""}</span><div><b>${esc(c.name)}</b>${c.note?`<small>${esc(c.note)}</small>`:""}</div></div>`).join("");
 }
 
 /* contact lines: actions generated from type */
@@ -630,6 +810,8 @@ function jsonLd(d, dv){
     worksFor: dv.current ? {"@type":"Organization", name:dv.current.company} : undefined,
     alumniOf: d.education[0] ? {"@type":"CollegeOrUniversity", name:d.education[0].where} : undefined,
     address: {"@type":"PostalAddress", addressLocality:d.site.location},
+    image: d.site.photo ? new URL(d.site.photo, location.href).href : undefined,
+    hasCredential: (d.certifications||[]).filter(c=>c.issuer).map(c=>({"@type":"EducationalOccupationalCredential", name:c.name, credentialCategory:"certificate", recognizedBy:{"@type":"Organization", name:c.issuer}})),
     knowsAbout: d.skills.flatMap(g=>g.items)
   });
 }
@@ -655,7 +837,7 @@ document.addEventListener("click", e=>{
   if (e.target.closest("[data-print]")) window.print();
 });
 let openBefore = [];
-addEventListener("beforeprint", ()=>{ openBefore=[...document.querySelectorAll("#proj details")].map(x=>x.open); document.querySelectorAll("#proj details").forEach(x=>x.open=true); });
+addEventListener("beforeprint", ()=>{ document.querySelectorAll(".num[data-to]").forEach(e=>{ e.textContent = e.dataset.to + e.dataset.suffix; }); openBefore=[...document.querySelectorAll("#proj details")].map(x=>x.open); document.querySelectorAll("#proj details").forEach(x=>x.open=true); });
 addEventListener("afterprint", ()=>{ document.querySelectorAll("#proj details").forEach((x,i)=>x.open=openBefore[i]); });
 
 /* theme toggle */

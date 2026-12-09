@@ -8,6 +8,8 @@ Semua isi situs ada di **satu file**: `data/profile.json`. Tampilan (`index.html
 
 ```
 index.html              tampilan situs (tidak perlu diedit)
+assets/foto.jpg         foto profil (path diatur di site.photo)
+assets/certs/           gambar sertifikat (path diatur di certifications[].image)
 admin.html              editor berbasis form + simpan langsung ke GitHub
 data/profile.json       SEMUA isi: karier, proyek, skill, kontak, dll.
 scripts/validate.mjs    pemeriksa data (dipakai admin.html dan GitHub Action)
@@ -49,9 +51,17 @@ Tidak perlu diketik ulang setiap tahun:
 | `{YearsWord}`      | Fourteen                           |
 | `{current}`        | InfiniSoft Technology DMCC, UAE    |
 | `{ProjectCount}`   | Four (jumlah proyek)               |
+| `{projectCountNum}`| 4 (jumlah proyek, angka)           |
+| `{certCount}`      | 3 (sertifikat berstatus selesai)   |
 | `{rev}`            | tahun update terakhir              |
 
 Juga otomatis: durasi tiap pekerjaan (“4 yrs 11 mos”), label “Present”, rentang tahun proyek, jumlah skill per kategori, menu navigasi (seksi kosong disembunyikan), tombol WhatsApp/Call/Email dari daftar kontak, jam lokal tiap nomor, tanggal “Updated” di footer (dari commit terakhir), dan data terstruktur untuk Google.
+
+## Foto dan sertifikat
+
+- **Ganti foto**: unggah file baru ke `assets/` (rasio mendekati 4:5, lebar ±720 px), lalu ubah `site.photo` di editor (tab Profil).
+- **Tambah sertifikat**: unggah gambarnya ke `assets/certs/`, lalu di editor tab Pendidikan → Sertifikat → *Tambah sertifikasi*, isi nama, penerbit, tanggal (`YYYY-MM-DD`), durasi, dan path gambar. Sertifikat yang punya gambar otomatis masuk galeri “AWS certificates” dan bisa diperbesar; urutan galeri = urutan di JSON.
+- **Angka berjalan** (strip di bawah bagian atas) dan **fokus berganti-ganti** diatur di tab Datasheet dan tab Profil.
 
 ## Fitur untuk perekrut
 

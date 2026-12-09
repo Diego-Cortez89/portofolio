@@ -5,21 +5,29 @@
     "role": "IT infrastructure, data center & ICT operations engineer",
     "location": "Bekasi, Indonesia",
     "nationality": "Indonesian national",
-    "footerNote": "Indonesian national · Open to rotation",
+    "footerNote": "Indonesian national",
     "repo": "diego-cortez89/portofolio",
     "metaTitle": "Sudarno Lamhot — IT Infrastructure & Data Center Engineer",
-    "metaDescription": "Portfolio of Sudarno Lamhot: IT infrastructure, data center and ICT operations engineer with {years}+ years in 24/7 critical environments, available for Oil & Gas roles in the UAE and GCC."
+    "metaDescription": "Portfolio of Sudarno Lamhot: IT infrastructure, data center and cloud security engineer with {years}+ years in 24/7 critical environments, AWS-certified in DevOps, database design and security.",
+    "photo": "assets/foto.jpg",
+    "photoAlt": "Portrait of Sudarno Lamhot"
   },
   "hero": {
     "available": true,
-    "status": "Available for UAE / GCC deployment, onshore or offshore",
+    "status": "Open to new roles in the UAE, Indonesia or remote",
     "statusUnavailable": "Currently engaged, open to future rotations",
     "primaryCtaLabel": "Message on WhatsApp (UAE)",
-    "pitch": "{YearsWord} years keeping critical systems running around the clock, from production-line IT at Suzuki to building and operating Tier III and Tier IV data centers for Alibaba Cloud. I work to procedure, supervise contractors on live sites, and treat uptime and safety as the same job.",
+    "pitch": "{YearsWord} years keeping critical systems running around the clock, from production-line IT at Suzuki to building and operating Tier III and Tier IV data centers for Alibaba Cloud, and now cloud security and DevOps on AWS. I work to procedure, supervise contractors on live sites, and treat uptime and safety as the same job.",
     "secondaryCta": {
       "label": "See project work",
       "href": "#projects"
-    }
+    },
+    "focus": [
+      "Data center operations",
+      "Cloud security & monitoring",
+      "DevOps & CI/CD on AWS",
+      "Database planning & design"
+    ]
   },
   "datasheet": [
     {
@@ -54,7 +62,7 @@
     },
     "capabilities": {
       "title": "What I bring to an operating site",
-      "intro": "The habits that keep a data center online are the same ones a plant, a rig or a control room depends on."
+      "intro": "The habits that keep a data center online: shift discipline, written procedures and tight control of vendors on site."
     },
     "projects": {
       "title": "Project work",
@@ -66,11 +74,15 @@
     },
     "education": {
       "title": "Education & training",
-      "intro": "Engineering degree plus hands-on courses; offshore safety certification can be completed before mobilisation."
+      "intro": "Engineering degree plus hands-on courses."
     },
     "contact": {
-      "title": "Let’s talk about your next site",
+      "title": "Let’s talk about your next project",
       "intro": "Reachable on WhatsApp or phone in both time zones. Full CV and references on request."
+    },
+    "certificates": {
+      "title": "AWS certificates",
+      "intro": "Instructor-led AWS Training and Certification courses. Select a certificate to view it full size."
     }
   },
   "career": [
@@ -83,7 +95,7 @@
       "end": "2012-12",
       "place": "Bekasi, Indonesia",
       "icon": "store",
-      "relevance": "Support across many remote, unmanned-hours sites, the same pattern as field and wellsite IT.",
+      "relevance": "Remote support across many distributed sites with no on-site IT staff.",
       "groups": [
         {
           "label": "",
@@ -187,7 +199,7 @@
       "end": "",
       "place": "UAE",
       "icon": "shield",
-      "relevance": "Security monitoring and access control, directly transferable to IT/OT cyber security.",
+      "relevance": "Security monitoring, access control and cloud operations for live client platforms.",
       "groups": [
         {
           "label": "",
@@ -199,29 +211,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "next",
-      "short": "Oil & Gas",
-      "title": "Your ICT / infrastructure team",
-      "company": "Oil & Gas operations, UAE / GCC",
-      "start": "",
-      "end": "",
-      "place": "Onshore, offshore or rotational",
-      "icon": "rig",
-      "next": true,
-      "relevance": "Ready to mobilise. Safety certification (BOSIET, H2S) can be arranged before deployment.",
-      "groups": [
-        {
-          "label": "",
-          "items": [
-            "Field, plant and offshore network and server support.",
-            "Control room and data center utility monitoring.",
-            "Contractor supervision and structured cabling to standard.",
-            "IT service management and IT/OT security monitoring."
-          ]
-        }
-      ]
     }
   ],
   "capabilities": [
@@ -229,37 +218,37 @@
       "icon": "clock",
       "title": "24/7 critical operations",
       "text": "Shift work in a live facility, triaging tickets by priority and closing them inside SLA.",
-      "site": "Fits: control rooms, plant IT, operations support"
+      "site": "Fits: NOC, data center operations, IT operations"
     },
     {
       "icon": "doc",
       "title": "Work to procedure",
       "text": "Method of Procedure written for every maintenance job, audit documents kept current, standards enforced.",
-      "site": "Fits: permit-to-work culture, QA/QC, audits"
+      "site": "Fits: change management, QA/QC, audits"
     },
     {
       "icon": "hard",
       "title": "Contractor supervision",
       "text": "Escorted and guided vendors through installation, repair and relocation on a live data center floor.",
-      "site": "Fits: shutdowns, construction, commissioning"
+      "site": "Fits: migrations, construction, commissioning"
     },
     {
       "icon": "net",
       "title": "Networks and structured cabling",
       "text": "Core switching and routing across four vendors; fiber and copper installed and tested end to end.",
-      "site": "Fits: field telecom, LAN/WAN, site connectivity"
+      "site": "Fits: LAN/WAN, site connectivity, structured cabling"
     },
     {
       "icon": "bolt",
       "title": "Utility and environment monitoring",
       "text": "Power, HVAC/CRAC, humidity, fire suppression and extinguishers checked every shift.",
-      "site": "Fits: equipment rooms, server shelters, UPS rooms"
+      "site": "Fits: data halls, server rooms, UPS rooms"
     },
     {
       "icon": "shield",
       "title": "Security and service management",
       "text": "Threat monitoring, access control and full ITSM: incidents, problems, assets, vendors, reporting.",
-      "site": "Fits: IT/OT security, help desk leadership"
+      "site": "Fits: cloud security, service desk leadership"
     }
   ],
   "projects": [
@@ -330,15 +319,19 @@
     },
     {
       "id": "panel-live-ddos-dalam-satu-dashboard",
-      "title": "Panel Live DDoS dalam Satu Dashboard",
+      "title": "Live DDoS panel in one dashboard",
       "sub": "InfiniSoft Technology DMCC, UAE (formerly PT Trix) · IT engineer",
       "start": "",
       "end": "",
-      "context": "Banyaknya jumlah attack DDOS pada sebuah domain menciptakn ide untuk bisa membantu secara otomatis sampai dengan pembuatan Dokumen insidennya secara cepat",
-      "did": "Sebagai tool untuk secara otomatis membuat dokumentasi insiden secara langsung dan terstruktur berdasarkan kejadian.\n\nAuto-RCA Service · Rencana Fitur\nRCAbot — Panel Live DDoS dalam Satu Dashboard\nRancangan panel status live domain yang sedang kena DDoS — path, besar serangan, % respon, country, IP+ASN, request method, grafik live — tanpa menghilangkan tabel domain terdampak yang sudah ada. Diverifikasi langsung ke aplikasi RCAbot yang running.\n\n✔ Diverifikasi ke VM 10.25.133.147 · 21 Okt 2026 ⛔ BELUM ADA EKSEKUSI — tidak ada perubahan pada VM\nRCAbot: /mnt/apps/rcabot · stack: FastAPI (rcabot-api:8000, healthy) + Postgres + Redis + worker + cloudflared · ENRICHMENT=signoz · MITIGATION=cloudflare · NARRATIVE=template\nHasil Verifikasi VM\nPipeline Nyata\nCek Plan Pro\nField × Sumber\nBukti 2 Field\nKesiapan 10 Field\nRekomendasi\nSatu Dashboard\nEndpoint Baru\nBlueprint\nQuery\nDokumentasi\nBiaya\nUji / QA\nChecklist\n0\nHasil Verifikasi Langsung ke VM (read-only)\nDicek via SSH ke sudarno@10.25.133.147 — hanya membaca, tidak mengubah/menjalankan apa pun.\n\nYang dicek\tHasil nyata\tDampak ke rencana\nContainer running\trcabot-api (8000, healthy), worker, postgres, redis, cloudflared, whatsapp\tAPI siap menerima endpoint baru\nRoute API terdaftar\t/alerts, /api/incidents, /api/incidents/{id}, /api/incidents/{id}/document/{fmt}, /api/stats/summary, /healthz, /webhook/signoz/{secret}, /webhook/telegram\tTidak ada /api/live/* → usulan panel benar-benar baru\nENRICHMENT_MODE\tsignoz\tKonfirmasi: sumber data live = SigNoz ✅\nMITIGATION_MODE\tcloudflare\tCloudflare = jalur mitigasi/blokir ✅\nNARRATIVE_MODE\ttemplate\tKoreksi: narasi saat ini berbasis template, bukan Claude\nKredensial tersedia\tANTHROPIC_API_KEY, CLOUDFLARE_AUTH_EMAIL, CLOUDFLARE_GLOBAL_API_KEY, CLOUDFLARE_ZONE_ID\tClaude & Cloudflare GraphQL bisa dipakai saat diaktifkan\nDua koreksi akurasi dari verifikasi: (1) Narasi RCA sekarang template, bukan LLM — jika ingin narasi Claude untuk panel/dokumen, itu peningkatan terpisah (kunci ANTHROPIC_API_KEY sudah ada). (2) Webhook SigNoz pathnya /webhook/signoz/{secret}. Sisanya sesuai dugaan: SigNoz = analitik, Cloudflare = mitigasi.\n1\nPipeline Data RCAbot (terverifikasi)\n  Nginx access logs ──► SigNoz (logs)  ──┐  ENRICHMENT_MODE=signoz\n                                         │  Query API (/api/v3/query_range)\n  Cloudflare rule \"DDoS\" ─► SigNoz alert │\n         │ webhook                       ▼\n         ▼                 ┌──────── rcabot-api (FastAPI :8000, healthy) ────────┐\n  /webhook/signoz/{secret}►│ incident_tracker → enrichment(SigNoz) → classify   │\n                           │ rca/narrative (MODE=template) → publisher           │\n                           │ mitigation(Cloudflare: block IP)  MITIGATION=cf     │\n                           │ api_routes (dashboard read-only)                    │\n                           └──────────────┬──────────────────────────────────────┘\n                                 worker (RQ) │ redis · postgres\n                                          ▼  publish\n                     Telegram · Trello · Google Drive · WhatsApp · PDF/MD/HTML\nField SigNoz terkonfirmasi (dari provider & docstring kode)\nAda ✅\tTidak ada ❌ (pipeline log ini)\ndomain, srcip, status_code, method, country, path_norm, vm_name + timeseries RPS\tASN, user_agent, referer, device/os/browser, threat score\nEnrichment sudah menghasilkan affected_domains (top 10) & top_ips/countries/top_paths/status_codes/traffic_timeseries — fondasi panel live sudah ada di kode.\n\n2\nCek Kapabilitas Cloudflare Pro (pelengkap)\nKredensial Cloudflare (Global API Key + email + zone) sudah terpasang → GraphQL Analytics bisa dipakai untuk mengisi celah SigNoz:\n\nDataset / fitur Pro\tStatus\tGuna untuk panel DDoS\nhttpRequestsAdaptiveGroups\tTersedia\tstatus, method, country, path, grafik (datetimeMinute) — tapi SigNoz sudah mencukupi ini\nfirewallEventsAdaptive (raw)\tTersedia\tIP + clientAsn, action, source → isi celah ASN\nfirewallEventsAdaptiveGroups\tPro+\thitung per action/source → % WAF blocked & konfirmasi DDoS\nFilter DDoS via source\tVerifikasi\tdoc resmi hanya contohkan source:\"waf\"; nilai DDoS perlu dicek di zonamu (§7E)\nWindow/retensi (plan standar)\tTerbatas\twindow query & retensi lebih pendek dari Enterprise\nInstant Logs (live tail resmi)\tEnterprise\ttidak di Pro → \"live\" via polling agregat, bukan Instant Logs\nTersedia\nVerifikasi/terbatas\nTidak di Pro\n3\nPemetaan Final: Field Diminta × Sumber\nField panel\tSumber terbaik\tCara\tStatus\nDomain terdampak\tSigNoz\taffected_domains (sudah ada)\tSiap\nPath\tSigNoz\tgroupBy path_norm\tSiap\nBesar serangan (RPS/total)\tSigNoz\ttimeseries + peak_rps\tSiap\n% Respon\tSigNoz\tgroupBy status_code\tSiap\nCountry\tSigNoz\tgroupBy country\tSiap\nRequest Method\tSigNoz\tgroupBy method (+1 query)\tSiap\nIP penyerang\tSigNoz\tgroupBy srcip (top_ips ada)\tSiap\nASN per IP\tCloudflare + srcip SigNoz\tfirewallEventsAdaptive.clientAsn (query baru)\tBaru · teruji ✓\n% WAF blocked / konfirmasi DDoS\tCloudflare\tfirewallEventsAdaptiveGroups (SUDAH dipakai di mitigasi)\tSudah ada ✓\nGrafik live\tSigNoz\tpolling timeseries 10–15s saat open\tSiap\n8 dari 10 field sudah bisa tanpa sumber baru (reuse provider SigNoz). Cloudflare Pro hanya menambah ASN & % WAF/konfirmasi DDoS.",
-      "result": "Memuaskan dan berfungsi maksimal ",
+      "context": "Frequent DDoS attacks on client domains meant incident write-ups were slow and manual. The idea: let a tool document each incident automatically, as it happens.",
+      "did": "RCAbot is an automatic root-cause-analysis service (FastAPI, Postgres, Redis worker). It receives SigNoz alerts, enriches them with traffic data, applies Cloudflare mitigation and publishes a structured incident document in PDF, Markdown or HTML to Telegram, Trello, Google Drive and WhatsApp.\n\nNext feature, designed and checked against the running service: a live panel for any domain under attack showing path, attack size, response %, country, IP and ASN, request method and a live chart, while keeping the existing table of affected domains. Eight of the ten requested fields already come from SigNoz; Cloudflare adds ASN and WAF-block share.",
+      "result": "RCAbot is running and produces incident documents automatically; the live panel is planned as its next step.",
       "tags": [
-        "Berjalan dengan baik serta berguna sebagaimana fungsinya"
+        "FastAPI",
+        "SigNoz",
+        "Cloudflare",
+        "Auto-RCA",
+        "Incident response"
       ]
     }
   ],
@@ -373,7 +366,8 @@
         "Cloudflare",
         "Grafana",
         "T-Pot",
-        "Trend Micro"
+        "Trend Micro",
+        "AWS security engineering"
       ]
     },
     {
@@ -382,7 +376,8 @@
         "Oracle 10g",
         "SQL Server",
         "MySQL",
-        "Backup & recovery"
+        "Backup & recovery",
+        "Database planning & design (AWS)"
       ]
     },
     {
@@ -402,7 +397,8 @@
         "PHP",
         "Java",
         "CI/CD",
-        "HTML & CSS"
+        "HTML & CSS",
+        "DevOps on AWS"
       ]
     }
   ],
@@ -425,16 +421,37 @@
   ],
   "certifications": [
     {
-      "name": "BOSIET (offshore safety induction)",
-      "status": "on-request",
-      "year": "",
-      "note": "Can be completed before mobilisation"
+      "name": "DevOps Engineering on AWS",
+      "issuer": "AWS Training and Certification",
+      "status": "done",
+      "year": "2022",
+      "date": "2022-11-09",
+      "duration": "3 days",
+      "image": "assets/certs/devops-engineering-on-aws.jpg",
+      "note": "CI/CD, infrastructure as code and monitoring on AWS",
+      "tag": "DevOps"
     },
     {
-      "name": "H2S awareness",
-      "status": "on-request",
-      "year": "",
-      "note": "Can be completed before mobilisation"
+      "name": "Security Engineering on AWS with AWS Jam",
+      "issuer": "AWS Training and Certification",
+      "status": "done",
+      "year": "2022",
+      "date": "2022-08-26",
+      "duration": "4 days",
+      "image": "assets/certs/security-engineering-on-aws-jam.jpg",
+      "note": "Hands-on security challenges on AWS",
+      "tag": "Security"
+    },
+    {
+      "name": "Planning and Designing Databases on AWS",
+      "issuer": "AWS Training and Certification",
+      "status": "done",
+      "year": "2022",
+      "date": "2022-03-30",
+      "duration": "3 days",
+      "image": "assets/certs/planning-designing-databases-on-aws.jpg",
+      "note": "Choosing and designing databases for workloads on AWS",
+      "tag": "Database"
     }
   ],
   "contact": {
@@ -464,5 +481,27 @@
         "primary": false
       }
     ]
-  }
+  },
+  "stats": [
+    {
+      "value": "{years}",
+      "suffix": "+",
+      "label": "Years in IT & infrastructure"
+    },
+    {
+      "value": "10",
+      "suffix": "",
+      "label": "Countries linked from the data center"
+    },
+    {
+      "value": "{certCount}",
+      "suffix": "",
+      "label": "AWS training certificates"
+    },
+    {
+      "value": "{projectCountNum}",
+      "suffix": "",
+      "label": "Featured projects"
+    }
+  ]
 }

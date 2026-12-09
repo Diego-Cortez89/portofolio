@@ -2,7 +2,7 @@
 // Dipakai di dua tempat: admin.html (di browser) dan GitHub Action (Node).
 // Jalankan manual:  node scripts/validate.mjs
 
-export const ICONS = ["store", "app", "factory", "server", "shield", "rig", "clock", "doc", "hard", "net", "bolt", "cloud", "fiber"];
+export const ICONS = ["store", "app", "factory", "server", "shield", "clock", "doc", "hard", "net", "bolt", "cloud", "fiber"];
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 export function validate(d) {
@@ -42,6 +42,13 @@ export function validate(d) {
     pids.add(pr.id);
     if (pr.start && !MONTH.test(pr.start)) err(p + ".start", "Format YYYY-MM.");
     if (pr.end && !MONTH.test(pr.end)) err(p + ".end", "Format YYYY-MM, atau kosongkan jika masih berjalan.");
+  });
+
+  (Array.isArray(d.certifications) ? d.certifications : []).forEach((c, i) => {
+    const p = `certifications[${i}]`;
+    if (!c.name) err(p + ".name", "Nama sertifikat wajib diisi.");
+    if (c.date && !/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(c.date)) err(p + ".date", "Format tanggal YYYY-MM-DD (contoh 2022-08-26), atau kosongkan.");
+    if (c.image && !/^[\w./-]+\.(jpe?g|png|webp|svg)$/i.test(c.image)) warn.push({ path: p + ".image", msg: "Path gambar tidak biasa; contoh yang benar: assets/certs/nama-file.jpg" });
   });
 
   arr("skills").forEach((s, i) => {

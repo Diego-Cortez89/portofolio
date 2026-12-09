@@ -193,7 +193,7 @@ textarea.raw{box-sizing:border-box;width:100%;min-height:60vh;font:13px/1.5 ui-m
 
 <script type="module">
 /* ---------- shared validator (same file the GitHub Action runs) ---------- */
-let validate = () => ({errors:[], warnings:[]}), ICONS = ["store","app","factory","server","shield","rig","clock","doc","hard","net","bolt","cloud","fiber"];
+let validate = () => ({errors:[], warnings:[]}), ICONS = ["store","app","factory","server","shield","clock","doc","hard","net","bolt","cloud","fiber"];
 try{
   const src = await (await fetch("scripts/validate.mjs?v="+Date.now())).text();
   const mod = await import(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
@@ -211,7 +211,7 @@ const toast = $("toast"); let tt;
 const say = m => { toast.textContent=m; toast.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove("show"),2600); };
 
 /* ---------- form schema: what each tab edits ---------- */
-const TOKENS = `Kode otomatis: <code>{years}</code> lama pengalaman (angka), <code>{YearsWord}</code>/<code>{yearsWord}</code> dalam kata, <code>{current}</code> perusahaan saat ini, <code>{ProjectCount}</code> jumlah proyek, <code>{rev}</code> tahun update. Dihitung ulang sendiri setiap bulan.`;
+const TOKENS = `Kode otomatis: <code>{years}</code> lama pengalaman (angka), <code>{YearsWord}</code>/<code>{yearsWord}</code> dalam kata, <code>{current}</code> perusahaan saat ini, <code>{ProjectCount}</code> jumlah proyek (kata), <code>{projectCountNum}</code> jumlah proyek (angka), <code>{certCount}</code> jumlah sertifikat selesai, <code>{rev}</code> tahun update. Dihitung ulang sendiri setiap bulan.`;
 const ICON_OPTS = ICONS.map(i=>[i,i]);
 const SCHEMA = [
   { id:"profil", label:"Profil", intro:"Nama, status ketersediaan dan kalimat pembuka di bagian paling atas.", fields:[
@@ -220,6 +220,7 @@ const SCHEMA = [
       { k:"status", label:"Teks status saat tersedia" },
       { k:"statusUnavailable", label:"Teks status saat tidak tersedia" },
       { k:"pitch", type:"textarea", label:"Kalimat pembuka", hint:TOKENS },
+      { k:"focus", type:"lines", label:"Fokus yang berganti-ganti", hint:"Satu baris per frasa. Tampil bergantian di bawah jabatan." },
       { k:"primaryCtaLabel", label:"Label tombol WhatsApp", hint:"Tombol memakai nomor kontak yang ditandai “Utama”." },
       { k:"secondaryCta", type:"group", label:"Tombol kedua", fields:[ { k:"label", label:"Label" }, { k:"href", label:"Tujuan", hint:"Contoh #projects atau #contact" } ] }
     ]},
@@ -227,6 +228,8 @@ const SCHEMA = [
       { k:"name", label:"Nama lengkap" },
       { k:"role", label:"Peran / jabatan" },
       { k:"location", label:"Kota domisili" },
+      { k:"photo", label:"Path foto profil", hint:"Contoh: assets/foto.jpg. Unggah file ke folder assets di GitHub, lalu tulis path-nya di sini." },
+      { k:"photoAlt", label:"Deskripsi foto (untuk pembaca layar)" },
       { k:"footerNote", label:"Catatan di footer" },
       { k:"metaTitle", label:"Judul di tab browser & Google" },
       { k:"metaDescription", type:"textarea", label:"Deskripsi untuk Google", hint:TOKENS },
@@ -235,7 +238,9 @@ const SCHEMA = [
   ]},
   { id:"datasheet", label:"Datasheet", intro:"Tabel ringkas di samping nama. "+TOKENS, fields:[
     { k:"datasheet", type:"array", label:"Baris", add:"Tambah baris", title:r=>r.label||"(baris baru)", sub:r=>r.value, blank:()=>({label:"",value:""}),
-      item:[ { k:"label", label:"Label" }, { k:"value", label:"Isi" } ] }
+      item:[ { k:"label", label:"Label" }, { k:"value", label:"Isi" } ] },
+    { k:"stats", type:"array", label:"Angka berjalan (strip di bawah bagian atas)", add:"Tambah angka", title:r=>r.label||"(angka baru)", sub:r=>`${r.value||""}${r.suffix||""}`, blank:()=>({value:"",suffix:"",label:""}),
+      item:[ { row:[ { k:"value", label:"Nilai", hint:"Angka atau kode otomatis, contoh {years}, {certCount}, {projectCountNum}" }, { k:"suffix", label:"Akhiran", hint:"Contoh +" } ] }, { k:"label", label:"Keterangan" } ] }
   ]},
   { id:"career", label:"Karier", intro:"Urutkan dari yang paling lama. Durasi, tahun dan “Present” dihitung otomatis dari tanggal. Kosongkan tanggal selesai untuk pekerjaan saat ini.", fields:[
     { k:"career", type:"array", label:"Pekerjaan", add:"Tambah pekerjaan", autoId:"short",
@@ -247,7 +252,7 @@ const SCHEMA = [
         { row:[ { k:"short", label:"Nama singkat (di garis karier)" }, { k:"id", label:"ID link", hint:"Otomatis dari nama singkat." } ] },
         { row:[ { k:"start", type:"month", label:"Mulai" }, { k:"end", type:"month", label:"Selesai", hint:"Kosong = masih bekerja." } ] },
         { row:[ { k:"place", label:"Lokasi" }, { k:"icon", type:"select", label:"Ikon", options:ICON_OPTS } ] },
-        { k:"relevance", type:"textarea", label:"Kenapa relevan untuk Oil & Gas" },
+        { k:"relevance", type:"textarea", label:"Kenapa pengalaman ini relevan" },
         { k:"featured", type:"bool", label:"Tampilkan pertama saat halaman dibuka" },
         { k:"next", type:"bool", label:"Ini slot “Next” (pekerjaan yang dicari), bukan pengalaman" },
         { k:"groups", type:"array", label:"Kelompok tugas", add:"Tambah kelompok", title:g=>g.label||"Tugas", sub:g=>`${(g.items||[]).length} poin`, blank:()=>({label:"",items:[]}),
@@ -256,7 +261,7 @@ const SCHEMA = [
   ]},
   { id:"capabilities", label:"Kemampuan", intro:"Enam kartu kemampuan inti. Jumlahnya bebas.", fields:[
     { k:"capabilities", type:"array", label:"Kemampuan", add:"Tambah kemampuan", title:c=>c.title||"(baru)", blank:()=>({icon:"clock",title:"",text:"",site:""}),
-      item:[ { row:[ { k:"title", label:"Judul" }, { k:"icon", type:"select", label:"Ikon", options:ICON_OPTS } ] }, { k:"text", type:"textarea", label:"Penjelasan" }, { k:"site", label:"Cocok untuk", hint:"Contoh: Fits: control rooms, plant IT" } ] }
+      item:[ { row:[ { k:"title", label:"Judul" }, { k:"icon", type:"select", label:"Ikon", options:ICON_OPTS } ] }, { k:"text", type:"textarea", label:"Penjelasan" }, { k:"site", label:"Cocok untuk", hint:"Contoh: Fits: NOC, data center operations" } ] }
   ]},
   { id:"projects", label:"Proyek", intro:"Urutan di sini = urutan di situs; proyek pertama terbuka otomatis. Jumlahnya otomatis masuk ke kalimat pengantar ({ProjectCount}). Setiap proyek punya link langsung: situs/#p-ID.", fields:[
     { k:"projects", type:"array", label:"Proyek", add:"Tambah proyek", autoId:"title", title:p=>p.title||"(proyek baru)", sub:p=>p.start?`${p.start} – ${p.end||"sekarang"}`:"",
@@ -279,8 +284,12 @@ const SCHEMA = [
   { id:"education", label:"Pendidikan", intro:"Pendidikan formal, kursus dan sertifikasi.", fields:[
     { k:"education", type:"array", label:"Pendidikan & kursus", add:"Tambah pendidikan", title:e=>e.title||"(baru)", sub:e=>e.yr, blank:()=>({yr:"",title:"",where:""}),
       item:[ { row:[ { k:"title", label:"Gelar / kursus" }, { k:"yr", label:"Tahun" } ] }, { k:"where", label:"Institusi" } ] },
-    { k:"certifications", type:"array", label:"Sertifikasi", add:"Tambah sertifikasi", title:c=>c.name||"(baru)", sub:c=>({done:"selesai",progress:"proses","on-request":"atas permintaan"})[c.status]||"", blank:()=>({name:"",status:"done",year:"",note:""}),
-      item:[ { k:"name", label:"Nama sertifikasi" }, { row:[ { k:"status", type:"select", label:"Status", options:[["done","Selesai (Certified)"],["progress","Sedang berjalan"],["on-request","Bisa diambil atas permintaan"]] }, { k:"year", label:"Tahun" } ] }, { k:"note", label:"Catatan" } ] }
+    { k:"certifications", type:"array", label:"Sertifikasi", add:"Tambah sertifikasi", title:c=>c.name||"(baru)", sub:c=>({done:"selesai",progress:"proses","on-request":"atas permintaan"})[c.status]||"", blank:()=>({name:"",issuer:"",status:"done",year:"",date:"",duration:"",tag:"",image:"",note:""}),
+      item:[ { k:"name", label:"Nama sertifikat" }, { row:[ { k:"issuer", label:"Penerbit" }, { k:"tag", label:"Label topik", hint:"Contoh: Security" } ] },
+        { row:[ { k:"status", type:"select", label:"Status", options:[["done","Selesai (Certified)"],["progress","Sedang berjalan"],["on-request","Bisa diambil atas permintaan"]] }, { k:"year", label:"Tahun" } ] },
+        { row:[ { k:"date", label:"Tanggal selesai", hint:"YYYY-MM-DD, contoh 2022-08-26" }, { k:"duration", label:"Durasi", hint:"Contoh: 3 days" } ] },
+        { k:"image", label:"Path gambar sertifikat", hint:"Contoh: assets/certs/nama-file.jpg. Jika diisi, sertifikat tampil di galeri dan bisa diperbesar." },
+        { k:"note", label:"Catatan" } ] }
   ]},
   { id:"contact", label:"Kontak", intro:"Tombol WhatsApp, Telepon, Email dan Salin dibuat otomatis dari jenis kontak. Jam lokal tampil jika zona waktu diisi.", fields:[
     { k:"contact", type:"group", label:"", fields:[
@@ -294,12 +303,12 @@ const SCHEMA = [
     ]}
   ]},
   { id:"sections", label:"Judul seksi", intro:"Judul besar dan kalimat pengantar setiap bagian. "+TOKENS, fields:
-    ["career","capabilities","projects","skills","education","contact"].map(s=>({ k:"sections", type:"group", label:"", sub:s, fields:[] })) },
+    ["career","capabilities","projects","skills","certificates","education","contact"].map(s=>({ k:"sections", type:"group", label:"", sub:s, fields:[] })) },
   { id:"json", label:"JSON", raw:true, intro:"Edit langsung seluruh data. Klik “Terapkan” untuk memeriksa dan memakai perubahan." }
 ];
 // expand the sections tab into one group per section
 SCHEMA.find(t=>t.id==="sections").fields = [{ k:"sections", type:"group", label:"", fields:
-  [["career","Karier"],["capabilities","Kemampuan"],["projects","Proyek"],["skills","Skill"],["education","Pendidikan"],["contact","Kontak"]].map(([k,l])=>({ k, type:"group", label:l, fields:[ { k:"title", label:"Judul" }, { k:"intro", type:"textarea", label:"Pengantar" } ] })) }];
+  [["career","Karier"],["capabilities","Kemampuan"],["projects","Proyek"],["skills","Skill"],["certificates","Sertifikat"],["education","Pendidikan"],["contact","Kontak"]].map(([k,l])=>({ k, type:"group", label:l, fields:[ { k:"title", label:"Judul" }, { k:"intro", type:"textarea", label:"Pengantar" } ] })) }];
 
 /* ---------- state ---------- */
 let data = null, baseline = null, tab = "profil", lastResult = {errors:[],warnings:[]};
@@ -415,7 +424,7 @@ function renderRaw(host){
 }
 
 /* ---------- validation display ---------- */
-const TAB_OF = p => ({site:"profil",hero:"profil",datasheet:"datasheet",career:"career",capabilities:"capabilities",projects:"projects",skills:"skills",education:"education",certifications:"education",contact:"contact",sections:"sections"})[p.split(/[.\[]/)[0]] || "json";
+const TAB_OF = p => ({site:"profil",hero:"profil",datasheet:"datasheet",stats:"datasheet",career:"career",capabilities:"capabilities",projects:"projects",skills:"skills",education:"education",certifications:"education",contact:"contact",sections:"sections"})[p.split(/[.\[]/)[0]] || "json";
 function markErrors(){
   document.querySelectorAll(".f.bad").forEach(e=>{e.classList.remove("bad"); e.querySelector(".msg")?.remove();});
   document.querySelectorAll(".card.has-err").forEach(e=>e.classList.remove("has-err"));
