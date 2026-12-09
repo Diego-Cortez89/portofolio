@@ -8,9 +8,7 @@
     "footerNote": "Indonesian national",
     "repo": "diego-cortez89/portofolio",
     "metaTitle": "Sudarno Lamhot — IT Infrastructure & Data Center Engineer",
-    "metaDescription": "Portfolio of Sudarno Lamhot: IT infrastructure, data center and cloud security engineer with {years}+ years in 24/7 critical environments, AWS-certified in DevOps, database design and security.",
-    "photo": "assets/foto.jpg",
-    "photoAlt": "Portrait of Sudarno Lamhot"
+    "metaDescription": "Portfolio of Sudarno Lamhot: IT infrastructure, data center and cloud security engineer with {years}+ years in 24/7 critical environments, AWS-certified in DevOps, database design and security."
   },
   "hero": {
     "available": true,
@@ -476,6 +474,14 @@
         "label": "Email",
         "type": "email",
         "value": "darnoey@yahoo.com",
+        "tz": "",
+        "city": "",
+        "primary": false
+      },
+      {
+        "label": "Email (Gmail)",
+        "type": "email",
+        "value": "lamhoet@gmail.com",
         "tz": "",
         "city": "",
         "primary": false

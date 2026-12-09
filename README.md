@@ -8,7 +8,6 @@ Semua isi situs ada di **satu file**: `data/profile.json`. Tampilan (`index.html
 
 ```
 index.html              tampilan situs (tidak perlu diedit)
-assets/foto.jpg         foto profil (path diatur di site.photo)
 assets/certs/           gambar sertifikat (path diatur di certifications[].image)
 admin.html              editor berbasis form + simpan langsung ke GitHub
 data/profile.json       SEMUA isi: karier, proyek, skill, kontak, dll.
@@ -59,7 +58,7 @@ Juga otomatis: durasi tiap pekerjaan (“4 yrs 11 mos”), label “Present”, 
 
 ## Foto dan sertifikat
 
-- **Ganti foto**: unggah file baru ke `assets/` (rasio mendekati 4:5, lebar ±720 px), lalu ubah `site.photo` di editor (tab Profil).
+- **Foto profil** (opsional): saat ini tidak dipakai. Untuk menampilkannya lagi, unggah file ke `assets/` lalu isi `site.photo` di editor (tab Profil); tanpa isian itu kartu foto otomatis tersembunyi.
 - **Tambah sertifikat**: unggah gambarnya ke `assets/certs/`, lalu di editor tab Pendidikan → Sertifikat → *Tambah sertifikasi*, isi nama, penerbit, tanggal (`YYYY-MM-DD`), durasi, dan path gambar. Sertifikat yang punya gambar otomatis masuk galeri “AWS certificates” dan bisa diperbesar; urutan galeri = urutan di JSON.
 - **Angka berjalan** (strip di bawah bagian atas) dan **fokus berganti-ganti** diatur di tab Datasheet dan tab Profil.
 

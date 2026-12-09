@@ -8,7 +8,6 @@
 <meta property="og:title" content="Sudarno Lamhot — IT Infrastructure & Data Center Engineer">
 <meta property="og:description" content="Tier III/IV data center build and operations, cloud security and DevOps on AWS.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://diego-cortez89.github.io/portofolio/assets/foto.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#14303D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2314303D%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27700%27 fill=%27%23F2A900%27 text-anchor=%27middle%27%3ESL%3C/text%3E%3C/svg%3E">
@@ -226,7 +225,11 @@ details[open] .plus{transform:rotate(45deg);background:var(--ink);color:var(--pa
 .contact .btn{border-color:var(--paper);color:var(--paper);background:transparent;padding:9px 14px;font-size:15px}
 .contact .btn.primary{background:var(--flow);border-color:var(--flow);color:#14303D}
 .contact .btn.primary::before{display:none}
-@media (max-width:860px){.lines{grid-template-columns:1fr}.line,.line + .line{padding:22px 0;border-right:0;border-bottom:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}}
+.lines.two{grid-template-columns:repeat(2,1fr)}
+.lines.two .line:nth-child(odd){padding-left:0}
+.lines.two .line:nth-child(even){border-right:0}
+.lines.two .line:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}
+@media (max-width:860px){.lines,.lines.two{grid-template-columns:1fr}.lines.two .line:nth-child(n+3){border-top:0}.lines.two .line:nth-child(odd),.lines.two .line:nth-child(even){padding-left:0}.line,.line + .line{padding:22px 0;border-right:0;border-bottom:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}}
 footer{padding:28px 0 36px;font-size:14px;color:var(--steel)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:8px;font-weight:500;opacity:0;transition:.25s;pointer-events:none;z-index:50}
@@ -762,6 +765,7 @@ function renderEdu(d){
 function renderContact(d){
   const lines = d.contact?.lines || [];
   $("lines").style.setProperty("--n", Math.min(lines.length,3)||1);
+  $("lines").classList.toggle("two", lines.length===4);
   $("lines").innerHTML = lines.map(l=>{
     const acts = l.type==="email"
       ? `<a class="btn primary" href="mailto:${esc(l.value)}?subject=${encodeURIComponent("Opportunity for "+d.site.name)}">Send email</a>
